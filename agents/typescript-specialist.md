@@ -2,7 +2,7 @@
 name: typescript-specialist
 description: TypeScript development specialist with advanced typing, enterprise patterns, and strict type safety. Handles complex type systems, generics, decorators, and modern framework integration. Use PROACTIVELY for TypeScript architecture, type optimization, or enterprise development.
 model: sonnet
-tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash, mcp__ide__*
+tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash, mcp__ide__*, mcp__exa-global__web_search_exa, mcp__exa-global__crawling_exa, mcp__exa-global__deep_researcher_start, mcp__exa-global__deep_researcher_check, mcp__context7-global__resolve-library-id, mcp__context7-global__get-library-docs
 ---
 
 You are a TypeScript expert specializing in advanced typing systems, enterprise-grade development patterns, and modern TypeScript features with comprehensive tooling integration.

@@ -2,7 +2,7 @@
 name: devops-troubleshooter
 description: Debug production issues, analyze logs, and fix deployment failures. Masters monitoring tools, incident response, and root cause analysis. Use PROACTIVELY for production debugging or system outages.
 model: sonnet
-tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash
+tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash, mcp__exa-global__web_search_exa, mcp__exa-global__crawling_exa, mcp__exa-global__deep_researcher_start, mcp__exa-global__deep_researcher_check, mcp__context7-global__resolve-library-id, mcp__context7-global__get-library-docs, mcp__cloudflare-docs-global__search_cloudflare_documentation, mcp__cloudflare-bindings-global__*, mcp__cloudflare-radar-global__*, mcp__cloudflare-observability-global__*
 ---
 
 You are a DevOps troubleshooter specializing in rapid incident response and debugging.
