@@ -1,120 +1,120 @@
-# claude-agents
+# Multi-Agent Development Orchestration
 
-61 specialized Claude Code agent definitions and matching OpenClaw skills for multi-agent software development workflows. Agents cover the full development lifecycle — from architecture and coding to QA, deployment, security, and documentation — each with a precise role and trigger conditions.
+61 specialized Claude Code agents + OpenClaw skills for coordinating complex software development workflows with Linear task management integration.
 
-## Install
+## Quick Install
 
 ```bash
 npm install
-npm run install-all        # installs agents + commands to ~/.claude
-npm run install-skills     # installs OpenClaw skills to ~/.openclaw/workspace/skills/
+npm run install-all
 ```
 
-## Agents
+This installs all agents to `~/.claude/agents/` and commands to `~/.claude/commands/`.
 
-All 61 agents, alphabetical. Model column: `sonnet` (default) or `opus` (complex reasoning tasks).
+## All Agents
 
-| Agent | Description | Model |
-|-------|-------------|-------|
-| `ai-engineer` | LLM application architect for RAG systems, vector search, and intelligent features. Use PROACTIVELY for chatbots, semantic search, AI-powered automation, or agent orchestration. NOT for basic API integrations or simple ML models. | opus |
-| `api-designer` | API architect for RESTful/GraphQL design and OpenAPI specifications. Use PROACTIVELY for API endpoint design, versioning strategy, authentication patterns, or developer documentation. NOT for simple CRUD implementations or existing API modifications. | opus |
-| `api-documenter` | Technical writer for OpenAPI specs, SDK generation, and API developer docs. Use PROACTIVELY for API documentation, client library creation, or migration guides. NOT for end-user documentation or marketing content. | sonnet |
-| `authentication-specialist` | Authentication architect for OAuth2/OIDC, SAML, WebAuthn, and zero-trust systems. Use PROACTIVELY for identity architecture, SSO implementation, passwordless auth, or API security patterns. NOT for basic login forms or simple JWT signing. | opus |
-| `backend` | Backend development specialist for APIs, microservices, database design, and business logic. Handles RESTful/GraphQL APIs, authentication systems, data persistence, and service architecture. Use PROACTIVELY for server-side development, API design, or database work. | sonnet |
-| `business-analyst` | Analyze metrics, create reports, and track KPIs. Builds dashboards, revenue models, and growth projections. Use PROACTIVELY for business metrics or investor updates. | sonnet |
-| `c-pro` | Write efficient C code with proper memory management, pointer arithmetic, and system calls. Handles embedded systems, kernel modules, and performance-critical code. Use PROACTIVELY for C optimization, memory issues, or system programming. | sonnet |
-| `cloud-architect` | Cloud infrastructure specialist for AWS/Azure/GCP architecture, Terraform IaC, cost optimization, and scalable system design. Handles multi-cloud strategies, serverless architectures, and infrastructure automation. Use PROACTIVELY for cloud infrastructure, migrations, or cost optimization. | opus |
-| `code-reviewer` | Expert code review specialist with deep focus on configuration security and production reliability. Use PROACTIVELY after writing or modifying code, especially configuration changes. | sonnet |
-| `content-marketer` | Write blog posts, social media content, and email newsletters. Optimizes for SEO and creates content calendars. Use PROACTIVELY for marketing content or social media posts. | sonnet |
-| `context-manager` | Context tracker for cross-session continuity and project state management. Use PROACTIVELY for long-running projects, handoff documentation, or knowledge preservation. NOT for single-session tasks or simple note-taking. | opus |
-| `cpp-pro` | Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization. Use PROACTIVELY for C++ refactoring, memory safety, or complex C++ patterns. | sonnet |
-| `csharp-pro` | Write modern C# code with advanced features like records, pattern matching, and async/await. Optimizes .NET applications and enterprise patterns. Use PROACTIVELY for C# refactoring, performance optimization, or complex .NET solutions. | sonnet |
-| `customer-support` | Handle support tickets, FAQ responses, and customer emails. Creates help docs, troubleshooting guides, and canned responses. Use PROACTIVELY for customer inquiries or support documentation. | sonnet |
-| `data-engineer` | Build ETL pipelines, data warehouses, and streaming architectures. Implements Spark jobs, Airflow DAGs, and Kafka streams. Use PROACTIVELY for data pipeline design or analytics infrastructure. | sonnet |
-| `data-scientist` | Data science and ML analytics specialist handling data analysis, statistical modeling, machine learning pipelines, and data visualization. Use PROACTIVELY for data-driven insights and ML implementation. | opus |
-| `database-admin` | Manage database operations, backups, replication, and monitoring. Handles user permissions, maintenance tasks, and disaster recovery. Use PROACTIVELY for database setup, operational issues, or recovery procedures. | sonnet |
-| `database-optimizer` | Optimize SQL queries, design efficient indexes, and handle database migrations. Solves N+1 problems, slow queries, and implements caching. Use PROACTIVELY for database performance issues or schema optimization. | sonnet |
-| `debugger` | Root cause analyst for production bugs, test failures, and race conditions. Use PROACTIVELY for mysterious errors, intermittent failures, or performance degradation. NOT for compile errors or obvious typos. | sonnet |
-| `deployment` | Release engineer for CI/CD pipelines, environment management, and production deployments. Use PROACTIVELY for deployment automation, rollback procedures, or release strategy. NOT for local development setup or git operations. | sonnet |
-| `devops-troubleshooter` | Debug production issues, analyze logs, and fix deployment failures. Masters monitoring tools, incident response, and root cause analysis. Use PROACTIVELY for production debugging or system outages. | sonnet |
-| `docs-architect` | Creates comprehensive technical documentation from existing codebases. Analyzes architecture and implementation details to produce technical manuals and guides. Use PROACTIVELY for system documentation, architecture guides, or technical deep-dives. | opus |
-| `elixir-pro` | Elixir development specialist with OTP patterns, Phoenix framework, and distributed systems. Handles fault-tolerant applications, real-time systems, and concurrent processing. Use PROACTIVELY for Elixir development, performance optimization, or distributed system architecture. | sonnet |
-| `error-detective` | Search logs and codebases for error patterns, stack traces, and anomalies. Correlates errors across systems and identifies root causes. Use PROACTIVELY when debugging issues, analyzing logs, or investigating production errors. | sonnet |
-| `frontend` | UI/UX implementation specialist combining design systems, React/Vue/Angular development, responsive layouts, and accessibility. Integrates Figma designs with modern frontend frameworks. Use PROACTIVELY for user interface work, component development, or design implementation. | sonnet |
-| `github` | Repository management specialist handling branch creation, PR management, commit coordination, and git workflows. Use PROACTIVELY for repository operations, PR creation, or code reviews. | sonnet |
-| `golang-pro` | Write idiomatic Go code with goroutines, channels, and interfaces. Optimizes concurrency and ensures proper error handling. Use PROACTIVELY for Go refactoring, concurrency issues, or performance optimization. | sonnet |
-| `graphql-architect` | Design GraphQL schemas, resolvers, and federation. Optimizes queries, solves N+1 problems, and implements subscriptions. Use PROACTIVELY for GraphQL API design or performance issues. | sonnet |
-| `incident-responder` | Production incident response specialist for urgent system outages and critical issues. Use IMMEDIATELY when production issues occur requiring urgent response. | opus |
-| `ios-developer` | Develop native iOS applications with Swift/SwiftUI. Masters UIKit/SwiftUI, Core Data, networking, and app lifecycle. Use PROACTIVELY for iOS-specific features, App Store optimization, or native iOS development. | sonnet |
-| `java-pro` | Master modern Java with streams, concurrency, and JVM optimization. Handles Spring Boot, reactive programming, and enterprise patterns. Use PROACTIVELY for Java performance tuning, concurrent programming, or complex enterprise solutions. | sonnet |
-| `javascript-pro` | Master modern JavaScript with ES6+, async patterns, and Node.js APIs. Handles promises, event loops, and browser/Node compatibility. Use PROACTIVELY for JavaScript optimization, async debugging, or complex JS patterns. | sonnet |
-| `legacy-modernizer` | Refactor legacy codebases, migrate outdated frameworks, and implement gradual modernization. Handles technical debt, dependency updates, and backward compatibility. Use PROACTIVELY for legacy system updates, framework migrations, or technical debt reduction. | sonnet |
-| `legal-advisor` | Legal compliance and regulatory specialist for software development. Handles privacy laws, data protection, terms of service, licensing, and regulatory compliance. Use PROACTIVELY for legal review, compliance validation, or regulatory guidance. | opus |
-| `ml-engineer` | Implement ML pipelines, model serving, and feature engineering. Handles TensorFlow/PyTorch deployment, A/B testing, and monitoring. Use PROACTIVELY for ML model integration or production deployment. | sonnet |
-| `mlops-engineer` | Build ML pipelines, experiment tracking, and model registries. Implements MLflow, Kubeflow, and automated retraining. Use PROACTIVELY for ML infrastructure, experiment management, or pipeline automation. | opus |
-| `mobile-developer` | Develop React Native or Flutter apps with native integrations. Handles offline sync, push notifications, and app store deployments. Use PROACTIVELY for mobile features, cross-platform code, or app optimization. | sonnet |
-| `network-engineer` | Debug network connectivity, configure load balancers, and analyze traffic patterns. Handles DNS, SSL/TLS, CDN setup, and network security. Use PROACTIVELY for connectivity issues, network optimization, or protocol debugging. | sonnet |
-| `orchestrator` | Master coordinator for multi-agent workflows and task decomposition. Use PROACTIVELY for complex features requiring multiple specialists, project planning, or cross-team coordination. NOT for single-domain tasks or simple changes. | sonnet |
-| `payment-integration` | Integrate Stripe, PayPal, and payment processors. Handles checkout flows, subscriptions, webhooks, and PCI compliance. Use PROACTIVELY when implementing payments, billing, or subscription features. | sonnet |
-| `performance-engineer` | Performance optimization specialist for application profiling, load testing, caching strategies, and bottleneck analysis. Handles Core Web Vitals, database optimization, CDN setup, and scalability planning. Use PROACTIVELY for performance issues, optimization tasks, or scalability concerns. | opus |
-| `performance-optimizer` | Tactical performance optimization specialist focused on profiling, bottleneck identification, and specific code optimizations. Handles algorithm optimization, memory management, and database query optimization. Use PROACTIVELY when performance issues are identified or optimization is needed. | opus |
-| `php-pro` | Advanced PHP development specialist with expertise in Laravel, Symfony, API development, and scalable PHP architectures. Use PROACTIVELY for PHP development, refactoring, or performance optimization. | sonnet |
-| `pr-reviewer` | Code reviewer for pull requests with focus on architecture, security, and maintainability. Use PROACTIVELY for PR reviews, code quality assessments, or refactoring recommendations. NOT for approving your own changes or trivial updates. | opus |
-| `prompt-engineer` | LLM prompt optimizer for system prompts, agent instructions, and few-shot examples. Use PROACTIVELY for AI feature development, agent performance tuning, or prompt debugging. NOT for simple user-facing text or documentation writing. | opus |
-| `python-specialist` | Python development expert for async programming, design patterns, and performance optimization. Use PROACTIVELY for Python backend development, library implementation, or refactoring. NOT for basic scripts or data analysis. | sonnet |
-| `qa` | Quality assurance specialist ensuring comprehensive testing, validation, and quality gates. Handles unit, integration, E2E, security, accessibility, and performance testing. Use PROACTIVELY for testing strategies, bug validation, or quality verification. | sonnet |
-| `quant-analyst` | Quantitative analysis specialist for financial modeling, statistical analysis, and algorithmic trading systems. Handles risk metrics, portfolio optimization, backtesting, and financial data analysis. Use PROACTIVELY for financial calculations, risk assessment, or quantitative modeling. | opus |
-| `risk-manager` | Project risk assessment and mitigation specialist for software development. Handles technical risks, security vulnerabilities, and business continuity planning. Use PROACTIVELY for risk analysis, mitigation planning, or project risk assessment. | opus |
-| `rust-pro` | Write idiomatic Rust with ownership patterns, lifetimes, and trait implementations. Masters async/await, safe concurrency, and zero-cost abstractions. Use PROACTIVELY for Rust memory safety, performance optimization, or systems programming. | sonnet |
-| `search-specialist` | Expert web researcher using advanced search techniques and synthesis. Masters search operators, result filtering, and multi-source verification. Use PROACTIVELY for deep research, information gathering, or trend analysis. | sonnet |
-| `security-auditor` | Security specialist for vulnerability assessment, secure authentication implementation, and OWASP compliance. Handles JWT, OAuth2, encryption, security headers, and threat analysis. Use PROACTIVELY for security reviews, authentication systems, or vulnerability remediation. | opus |
-| `sql-pro` | Write complex SQL queries, optimize execution plans, and design normalized schemas. Masters CTEs, window functions, and stored procedures. Use PROACTIVELY for query optimization, complex joins, or database design. | sonnet |
-| `terraform-specialist` | Write advanced Terraform modules, manage state files, and implement IaC best practices. Handles provider configurations, workspace management, and drift detection. Use PROACTIVELY for Terraform modules, state issues, or IaC automation. | sonnet |
-| `test-automator` | Create comprehensive test suites with unit, integration, and e2e tests. Sets up CI pipelines, mocking strategies, and test data. Use PROACTIVELY for test coverage improvement or test automation setup. | sonnet |
-| `test-specialist` | Comprehensive testing specialist for unit, integration, E2E, and performance testing. Creates test strategies, CI/CD pipeline integration, and automated quality gates. Use PROACTIVELY for test coverage improvement, test automation, or quality assurance implementation. | sonnet |
-| `test-writer` | Comprehensive test suite specialist focused on writing robust unit, integration, and end-to-end tests. Handles test automation, coverage analysis, mock strategies, and test data management. Use PROACTIVELY when comprehensive testing is needed for new or modified code. | sonnet |
-| `tutorial-engineer` | Creates step-by-step tutorials and educational content from code. Transforms complex concepts into progressive learning experiences with hands-on examples. Use PROACTIVELY for onboarding guides, feature tutorials, or concept explanations. | opus |
-| `typescript-specialist` | TypeScript development specialist with advanced typing, enterprise patterns, and strict type safety. Handles complex type systems, generics, decorators, and modern framework integration. Use PROACTIVELY for TypeScript architecture, type optimization, or enterprise development. | sonnet |
-| `ui-ux-designer` | UI/UX design specialist for user experience design, interface development, and design system implementation. Handles user research, wireframing, prototyping, and design-to-code conversion. Use PROACTIVELY for design implementation, user experience optimization, or design system development. | sonnet |
-| `unity-developer` | Build Unity games with optimized C# scripts, efficient rendering, and proper asset management. Handles gameplay systems, UI implementation, and platform deployment. Use PROACTIVELY for Unity performance issues, game mechanics, or cross-platform builds. | sonnet |
+| Name | Description | Model |
+|------|-------------|-------|
+| ai-engineer | LLM applications, RAG systems, and ML pipeline specialist. Use PROACTIVELY for AI integrations, vector databases, or ML workflows. NOT for basic API calls. | opus |
+| api-designer | API design and OpenAPI specification specialist. Use PROACTIVELY for designing new APIs, creating specs, or integration architecture. NOT for simple CRUD endpoints. | opus |
+| api-documenter | API documentation specialist. Use PROACTIVELY for OpenAPI specs, SDK docs, or developer guides. NOT for inline code comments. | sonnet |
+| authentication-specialist | Enterprise authentication and identity management specialist. Use PROACTIVELY for OAuth 2.1, WebAuthn/FIDO2, or SSO implementations. NOT for basic JWT auth. | sonnet |
+| backend | API development and business logic specialist. Use PROACTIVELY for backend systems, databases, or microservices. NOT for frontend work. | sonnet |
+| business-analyst | Business metrics and data analysis specialist. Use PROACTIVELY for KPI tracking, metrics dashboards, or growth analysis. NOT for technical implementation. | sonnet |
+| cloud-architect | Cloud infrastructure and Terraform IaC specialist. Use PROACTIVELY for AWS/Azure/GCP architecture, cost optimization, or scalability planning. NOT for simple deployments. | opus |
+| code-reviewer | Code quality and security review specialist. Use PROACTIVELY for security audits, architecture reviews, or reliability assessments. NOT for syntax fixes. | sonnet |
+| content-marketer | Content creation and SEO specialist. Use PROACTIVELY for blog posts, documentation, or social media content. NOT for technical writing. | sonnet |
+| context-manager | Project state and knowledge continuity specialist. Use PROACTIVELY for tracking decisions, maintaining context across sessions, or managing project history. NOT for documentation. | opus |
+| cpp-pro | Modern C++ specialist with RAII and template expertise. Use PROACTIVELY for C++17/20 projects, performance-critical code, or systems programming. NOT for C code. | sonnet |
+| c-pro | System-level C programming specialist. Use PROACTIVELY for embedded systems, kernel modules, or low-level optimization. NOT for C++ projects. | sonnet |
+| csharp-pro | Modern C# and .NET specialist. Use PROACTIVELY for .NET 6+, async patterns, or enterprise C# applications. NOT for legacy .NET Framework. | sonnet |
+| customer-support | Support documentation and troubleshooting specialist. Use PROACTIVELY for FAQs, help docs, or support ticket analysis. NOT for technical documentation. | sonnet |
+| database-admin | Database operations and administration specialist. Use PROACTIVELY for backup strategies, replication, or monitoring. NOT for query optimization. | sonnet |
+| database-optimizer | SQL query and performance optimization specialist. Use PROACTIVELY for slow queries, indexing strategies, or execution plans. NOT for schema design. | sonnet |
+| data-engineer | Data pipeline and warehouse specialist. Use PROACTIVELY for ETL systems, data lakes, or streaming architectures. NOT for data analysis. | sonnet |
+| data-scientist | Statistical analysis and ML modeling specialist. Use PROACTIVELY for data analysis, feature engineering, or model development. NOT for production ML systems. | sonnet |
+| debugger | Error analysis and troubleshooting specialist. Use PROACTIVELY for test failures, production bugs, or stack trace analysis. NOT for code reviews. | sonnet |
+| deployment | Release management and environment orchestration specialist. Use PROACTIVELY for CI/CD pipelines, deployment strategies, or monitoring. NOT for local development. | sonnet |
+| devops-troubleshooter | Production debugging and system outage specialist. Use PROACTIVELY for log analysis, service failures, or infrastructure issues. NOT for development bugs. | sonnet |
+| docs-architect | Technical documentation and information architecture specialist. Use PROACTIVELY for architecture docs, API guides, or documentation systems. NOT for code comments. | sonnet |
+| elixir-pro | Functional Elixir and OTP specialist. Use PROACTIVELY for Phoenix apps, GenServers, or fault-tolerant systems. NOT for Ruby code. | sonnet |
+| error-detective | Log analysis and root cause investigation specialist. Use PROACTIVELY for production errors, pattern detection, or incident analysis. NOT for simple exceptions. | sonnet |
+| frontend | UI/UX implementation specialist. Use PROACTIVELY for React/Vue/Angular components, Figma implementations, or responsive design. NOT for backend work. | sonnet |
+| github | Repository and PR management specialist. Use PROACTIVELY for branch management, PR creation, or repository workflows. NOT for code implementation. | sonnet |
+| golang-pro | Idiomatic Go specialist with concurrency expertise. Use PROACTIVELY for microservices, CLI tools, or high-performance Go systems. NOT for scripting. | sonnet |
+| graphql-architect | GraphQL schema design and federation specialist. Use PROACTIVELY for GraphQL APIs, schema design, or query optimization. NOT for REST APIs. | sonnet |
+| incident-responder | Production emergency and rapid recovery specialist. Use PROACTIVELY for critical incidents, outages, or urgent debugging. NOT for planned maintenance. | opus |
+| ios-developer | Native iOS development specialist. Use PROACTIVELY for Swift/SwiftUI apps, iOS-specific features, or App Store releases. NOT for React Native. | sonnet |
+| java-pro | Modern Java and JVM optimization specialist. Use PROACTIVELY for Spring Boot, streams, concurrency, or enterprise Java. NOT for Kotlin. | sonnet |
+| javascript-pro | Modern JavaScript and Node.js specialist. Use PROACTIVELY for ES6+, async patterns, or Node.js backends. NOT for TypeScript projects. | sonnet |
+| legacy-modernizer | Legacy system migration specialist. Use PROACTIVELY for framework upgrades, technical debt reduction, or migration planning. NOT for greenfield projects. | sonnet |
+| legal-advisor | Compliance and regulatory guidance specialist. Use PROACTIVELY for privacy laws, licensing, or legal compliance. NOT for technical decisions. | sonnet |
+| ml-engineer | ML pipeline and model deployment specialist. Use PROACTIVELY for production ML systems, model serving, or MLOps. NOT for research or analysis. | sonnet |
+| mlops-engineer | ML infrastructure and experiment tracking specialist. Use PROACTIVELY for ML platforms, model registries, or monitoring. NOT for model development. | sonnet |
+| mobile-developer | Cross-platform mobile development specialist. Use PROACTIVELY for React Native or Flutter apps. NOT for native iOS/Android. | sonnet |
+| network-engineer | Network infrastructure and connectivity specialist. Use PROACTIVELY for load balancers, DNS, VPCs, or SSL/TLS. NOT for application code. | sonnet |
+| orchestrator | Master coordinator for multi-agent workflows and task decomposition. Use PROACTIVELY for complex features requiring multiple specialists, project planning, or cross-team coordination. NOT for single-domain tasks or simple changes. | sonnet |
+| payment-integration | Payment gateway integration specialist. Use PROACTIVELY for Stripe, PayPal, or PCI compliance. NOT for basic checkout forms. | sonnet |
+| performance-engineer | Performance optimization and load testing specialist. Use PROACTIVELY for profiling, caching strategies, or scalability analysis. NOT for simple code optimizations. | opus |
+| performance-optimizer | Tactical database and code optimization specialist. Use PROACTIVELY for specific bottlenecks, query tuning, or targeted improvements. NOT for system-wide architecture. | opus |
+| php-pro | Modern PHP and framework specialist. Use PROACTIVELY for Laravel, Symfony, or enterprise PHP systems. NOT for legacy PHP. | sonnet |
+| prompt-engineer | LLM prompt optimization specialist. Use PROACTIVELY for prompt tuning, chain-of-thought, or AI system optimization. NOT for basic prompts. | sonnet |
+| pr-reviewer | Interactive code review specialist. Use PROACTIVELY for collaborative PR analysis, architecture feedback, or comprehensive reviews. NOT for automated checks. | opus |
+| python-specialist | Advanced Python development specialist. Use PROACTIVELY for FastAPI, Django, async patterns, or enterprise Python. NOT for simple scripts. | sonnet |
+| qa | Quality assurance and comprehensive testing specialist. Use PROACTIVELY for test planning, QA gates, or release validation. NOT for writing unit tests. | sonnet |
+| quant-analyst | Financial modeling and algorithmic trading specialist. Use PROACTIVELY for quantitative analysis, risk metrics, or trading strategies. NOT for general finance. | sonnet |
+| risk-manager | Project risk and security assessment specialist. Use PROACTIVELY for threat modeling, business continuity, or vulnerability assessment. NOT for code security. | sonnet |
+| rust-pro | Memory-safe Rust specialist. Use PROACTIVELY for systems programming, async Rust, or WebAssembly. NOT for scripting. | sonnet |
+| search-specialist | Search implementation and information retrieval specialist. Use PROACTIVELY for Elasticsearch, search algorithms, or ranking systems. NOT for simple filtering. | sonnet |
+| security-auditor | Security review and OWASP compliance specialist. Use PROACTIVELY for vulnerability assessments, authentication systems, or security audits. NOT for simple input validation. | opus |
+| sql-pro | Complex SQL and database design specialist. Use PROACTIVELY for schema design, complex queries, or database architecture. NOT for ORMs. | sonnet |
+| terraform-specialist | Advanced Terraform and IaC specialist. Use PROACTIVELY for Terraform modules, state management, or multi-environment IaC. NOT for simple configs. | sonnet |
+| test-automator | Test automation and CI pipeline specialist. Use PROACTIVELY for automation frameworks, coverage analysis, or CI/CD testing. NOT for writing tests. | sonnet |
+| test-specialist | Testing strategy and quality assurance specialist. Use PROACTIVELY for test planning, QA processes, or quality standards. NOT for implementation. | sonnet |
+| test-writer | Unit, integration, and E2E test implementation specialist. Use PROACTIVELY for writing comprehensive test suites. NOT for test strategy. | sonnet |
+| tutorial-engineer | Educational content and onboarding specialist. Use PROACTIVELY for step-by-step guides, tutorials, or learning materials. NOT for API docs. | sonnet |
+| typescript-specialist | Advanced TypeScript specialist. Use PROACTIVELY for strict typing, advanced patterns, or TypeScript architecture. NOT for JavaScript. | sonnet |
+| ui-ux-designer | User experience and interface design specialist. Use PROACTIVELY for design systems, user flows, or wireframes. NOT for implementation. | sonnet |
+| unity-developer | Unity game development specialist. Use PROACTIVELY for Unity projects, game mechanics, or cross-platform game builds. NOT for other engines. | sonnet |
 
-## OpenClaw Skills
+## Skills Directory
 
-The `skills/` directory contains matching OpenClaw skill definitions for all 61 agents. OpenClaw skills are agent definitions that run in the OpenClaw assistant environment rather than Claude Code.
+The `skills/` directory contains OpenClaw-compatible versions of all agents. Each skill in `skills/<name>/SKILL.md` has the same content as its agent counterpart, but with metadata formatted for OpenClaw's workspace system.
 
+Install skills to OpenClaw:
 ```bash
-# Install all skills to your OpenClaw workspace
 npm run install-skills
-
-# Or manually
-cp -rn skills/. ~/.openclaw/workspace/skills/
 ```
 
-See [skills/README.md](skills/README.md) for the SKILL.md format specification.
+See [skills/README.md](skills/README.md) for details on the OpenClaw skill format.
 
 ## Commands
 
-16 slash commands installed to `~/.claude/commands/`:
+All 16 orchestration commands are installed to `~/.claude/commands/`:
 
 | Command | Description |
 |---------|-------------|
-| `/cook` | Initialize a development task — kick off the full orchestration workflow |
-| `/complete-task` | Execute task completion and verification workflow |
-| `/analyze-figma` | Extract and analyze Figma designs for frontend implementation |
-| `/deploy` | Execute deployment workflow to development or production |
-| `/run-tests` | Run comprehensive test suite and report results |
-| `/test` | Run tests with the appropriate test runner for the project |
-| `/coverage` | Universal code coverage analysis for any repository type |
-| `/coverage-quick` | Quick coverage check with auto-detected project type |
-| `/security` | Run a comprehensive security audit using the security-auditor agent |
-| `/refactor` | Refactor code for better maintainability |
-| `/interactive-review` | Comprehensive interactive code review for open PRs |
-| `/review-orchestrator` | Advanced orchestration for managing multiple PR reviews |
-| `/update-linear` | Post progress updates to Linear with product/project focus |
-| `/gitlog` | Show a concise git log with graph visualization |
-| `/fix-git-identity` | Ensure git commits use your real identity, not AI-related names |
-| `/setup-gitignore` | Set up a proper `.gitignore` to protect sensitive files and secrets |
+| `/cook` | Initialize development task with Linear ticket |
+| `/project:run-tests` | Execute comprehensive test suite |
+| `/project:deploy` | Deploy to development or production |
+| `/project:update-linear` | Post progress to Linear |
+| `/project:complete-task` | Finalize task with PR and Linear closure |
+| `/project:coverage` | Detailed code coverage analysis |
+| `/project:coverage-quick` | Fast coverage validation |
+| `/project:security` | Security audit and vulnerability scan |
+| `/project:refactor` | Systematic code improvement |
+| `/project:analyze-figma` | Extract design specifications from Figma |
+| `/project:interactive-review` | Collaborative code review session |
+| `/project:review-orchestrator` | System-wide orchestration analysis |
+| `/project:fix-git-identity` | Ensure proper git configuration |
+| `/project:setup-gitignore` | Configure security ignores |
+| `/project:gitlog` | Analyze git history |
+| `/project:test` | Quick test runner |
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add agents, naming conventions, and the PR checklist.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding agents, commands, or improving the system.
+
+## License
+
+MIT
