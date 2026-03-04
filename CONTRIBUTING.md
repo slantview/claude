@@ -2,109 +2,187 @@
 
 ## Adding a New Agent
 
-### 1. Create `agents/<name>.md`
-
-Agents use kebab-case filenames. Use a verb-first, domain-specific name:
-- ✅ `rust-pro.md`, `security-auditor.md`, `cloud-architect.md`
-- ❌ `my-agent.md`, `helper.md`, `specialist.md`
-
-### 2. Frontmatter schema
+1. Create `agents/<name>.md` with the following frontmatter:
 
 ```yaml
 ---
-name: <kebab-case-name>
-description: <trigger phrase — see format below>
-model: sonnet          # sonnet (default) | opus (complex reasoning) | haiku (fast/cheap)
-tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash
+name: agent-slug
+description: [role verb] for [use cases]. Use PROACTIVELY for [specific triggers]. NOT for [anti-patterns].
+model: sonnet  # or opus for complex reasoning
+tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 ```
 
-**Description format** (max 2 sentences):
-```
-"[role] for [use cases]. Use PROACTIVELY for [specific triggers]. NOT for [anti-patterns]."
-```
-
-Example:
-```
-"Backend development specialist for APIs, microservices, and database design. Use PROACTIVELY for server-side development, API design, or database work."
-```
-
-### 3. Required body sections
+2. Agent body structure:
 
 ```markdown
 You are a [role] specializing in [domain].
 
 ## Focus Areas
-- Bullet list of core competencies
+- Core responsibility 1
+- Core responsibility 2
+- Core responsibility 3
 
 ## Approach
+Use Context7 MCP (`resolve-library-id` + `get-library-docs`) when available to verify current library docs before implementing.
 
-Brief methodology. How the agent approaches tasks, what it checks first, decision criteria.
-
-```bash
-# One short example command or code block per concept — max 1 per section
-```
+[How the agent thinks and makes decisions]
 
 ## Output
+[What the agent produces]
 
-What the agent delivers. Format of findings/code. Where to report results.
-
-Report concise technical summaries to GitHub and business-impact summaries to Linear.
+## Communication
+When reporting status, post concise technical summaries to GitHub and business impact summaries to Linear.
 ```
 
-### 4. Rules for agent bodies
+### Agent Description Format
 
-- ✅ Keep agents under ~150 lines
-- ✅ One code example per concept (short — 10-20 lines max)
-- ✅ Soft tool notes: "Use Context7 MCP when available to verify current library docs."
-- ❌ No `**IMPORTANT:**` boilerplate
-- ❌ No mandatory/required language for external tools
-- ❌ No hardcoded Linear API calls or GitHub comment templates
-- ❌ No `mcp__ide__*`, `mcp__exa-global__*`, `mcp__context7-global__*` in tools list
+Descriptions must be precise trigger phrases, not summaries:
 
-### 5. Sync the skill
-
-After creating or updating `agents/<name>.md`, sync the corresponding skill:
-
-```bash
-python3 scripts/sync_skills.py   # regenerates skills/<name>/SKILL.md
-# or manually:
-mkdir -p skills/<name>
-# then write skills/<name>/SKILL.md (see skills/README.md for format)
+**Good:**
 ```
+Security review and OWASP compliance specialist. Use PROACTIVELY for vulnerability assessments, authentication systems, or security audits. NOT for simple input validation.
+```
+
+**Bad:**
+```
+A security specialist who can help with security tasks and vulnerability assessments.
+```
+
+### Required Sections
+
+Every agent must have:
+- **Focus Areas** or **Core Responsibilities** — What the agent handles
+- **Approach** or **Methodology** — How the agent thinks
+- **Output** — What deliverables it produces
+- **Communication** — Platform-specific guidance (optional but recommended)
+
+### Model Selection
+
+- **sonnet**: Default for most agents
+- **opus**: Use only for agents requiring complex reasoning:
+  - Security audits (security-auditor)
+  - Performance analysis (performance-engineer)
+  - Cloud architecture (cloud-architect)
+  - AI systems (ai-engineer)
+  - Incident response (incident-responder)
+  - Code review (pr-reviewer)
+  - API design (api-designer)
+  - Context management (context-manager)
+
+### Tools List
+
+Standard tools to include in frontmatter:
+- **Read** — Reading files
+- **Write** — Creating new files
+- **Edit** — Modifying existing files
+- **MultiEdit** — Batch edits (optional, for agents doing large refactors)
+- **Glob** — File pattern matching
+- **Grep** — Code search
+- **Bash** — Shell commands
+- **Task** — Launching sub-agents (for orchestrator only)
+
+**Never include:**
+- `mcp__ide__*` — Too implementation-specific
+- `mcp__linear__*` — Handled by orchestrator
+- `mcp__*` prefixed tools — Let the system auto-detect MCP capabilities
+
+### Anti-Patterns
+
+**Don't:**
+- Include boilerplate IMPORTANT blocks about markdown files or Context7
+- Add hardcoded Linear GraphQL mutations
+- Include hundreds of lines of code examples
+- Write generic commit message templates
+- Make Context7 "MANDATORY"
+- Reference non-existent directories like `incoming/`
+- Use time estimates anywhere
+
+**Do:**
+- Keep descriptions concise and trigger-focused
+- Include 1 short code example per concept maximum
+- Focus on principles and approach over implementation
+- Make Context7 usage optional/conditional
+- Trust that agents will use available tools appropriately
+
+## Adding a New Command
+
+1. Create `commands/<name>.md` with this structure:
+
+```markdown
+---
+name: command-slug
+description: One-line description of what this command does
+---
+
+[Command implementation details]
+```
+
+2. Commands should:
+- Have clear, single-purpose scope
+- Use kebab-case for names
+- Begin with action verbs (run, deploy, analyze, fix)
+- Coordinate agents but not duplicate agent logic
 
 ## Naming Conventions
 
-| Thing | Convention | Example |
-|-------|-----------|---------|
-| Agent filename | `kebab-case.md` | `api-designer.md` |
-| Agent `name` field | `kebab-case` | `api-designer` |
-| Model choice | `sonnet` default, `opus` for deep reasoning | `opus` for security auditor |
-| Tools | Comma-separated, no `mcp__*` | `Read, Write, Edit, Bash` |
+- **Agent slugs**: kebab-case, noun or role-based (`security-auditor`, `typescript-specialist`)
+- **Command slugs**: kebab-case, verb-first (`run-tests`, `analyze-figma`)
+- **Descriptions**: Start with present-tense verb or role noun
 
-## Model Selection Guide
+## OpenClaw Skills
 
-| Model | When to use |
-|-------|-------------|
-| `sonnet` | Default. Most coding, writing, analysis tasks. |
-| `opus` | Complex reasoning: architecture decisions, security audits, multi-step planning. |
-| `haiku` | Fast/cheap: simple lookups, formatting, classification. |
+After creating or modifying an agent, generate the matching skill:
 
-## OpenClaw Skill Format
+1. Skills live in `skills/<name>/SKILL.md`
+2. Skills have the same content as agents but with different metadata:
 
-See [skills/README.md](skills/README.md) for the full SKILL.md format spec.
+```yaml
+---
+name: agent-slug
+description: [same as agent description]
+metadata:
+  {"openclaw": {"model": "sonnet", "tools": "Read, Write, Edit, Glob, Grep, Bash"}}
+---
+```
 
-## PR Checklist
+3. The body is identical to the agent body
 
-Before opening a PR:
+## Testing an Agent
 
-- [ ] Agent file uses kebab-case filename
-- [ ] Description follows the trigger phrase format (max 2 sentences)
-- [ ] Body has: opener, Focus Areas, Approach, Output sections
-- [ ] No IMPORTANT boilerplate lines
-- [ ] No mcp__* tools in frontmatter (only standard tools)
-- [ ] No hardcoded Linear/GitHub API templates
-- [ ] Agent body is under ~150 lines
-- [ ] Corresponding `skills/<name>/SKILL.md` is updated
-- [ ] `git commit -s` (DCO sign-off)
-- [ ] No Co-Authored-By lines in commits
+Before submitting:
+
+1. Install locally:
+   ```bash
+   npm run build
+   npm run install-all
+   ```
+
+2. Test the agent in Claude Code:
+   ```bash
+   # Invoke the agent by name or through orchestrator
+   ```
+
+3. Verify:
+   - Description accurately reflects capabilities
+   - Model choice is appropriate (sonnet vs opus)
+   - Tools list is minimal and relevant
+   - No boilerplate or bloat
+   - Structured sections (Focus/Approach/Output)
+
+## Pull Request Checklist
+
+- [ ] Agent has precise trigger-phrase description
+- [ ] Agent includes all required sections
+- [ ] No boilerplate IMPORTANT blocks
+- [ ] No `mcp__*` tools in frontmatter
+- [ ] Code examples are concise (1 per concept max)
+- [ ] Context7 usage is optional, not mandatory
+- [ ] No hardcoded communication templates
+- [ ] Matching skill created in `skills/<name>/SKILL.md`
+- [ ] README updated if adding new agent
+- [ ] Tested locally with Claude Code
+
+## Questions?
+
+Open an issue for questions about contributing or agent design.
