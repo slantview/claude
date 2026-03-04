@@ -1,90 +1,107 @@
 # OpenClaw Skills
 
-OpenClaw skills are agent definitions that run inside the OpenClaw assistant environment. They mirror the Claude Code agents in `agents/` but use the OpenClaw SKILL.md format.
+This directory contains OpenClaw-compatible versions of all 61 Claude Code agents. Each skill preserves the same logic and capabilities as its agent counterpart, but uses OpenClaw's metadata format.
 
-## Skills vs Claude Code Agents
+## What are OpenClaw Skills?
 
-| | Claude Code Agents (`agents/`) | OpenClaw Skills (`skills/`) |
-|--|-------------------------------|----------------------------|
-| **Runtime** | Claude Code CLI | OpenClaw assistant |
-| **Format** | Markdown with YAML frontmatter | SKILL.md with OpenClaw metadata |
-| **Install** | `npm run install-all` | `npm run install-skills` |
-| **Location** | `~/.claude/agents/` | `~/.openclaw/workspace/skills/` |
+OpenClaw skills are specialized AI assistants that run in the OpenClaw workspace environment. They differ from Claude Code agents only in their metadata format — the actual system prompts and capabilities are identical.
 
-## Install
+## Installation
+
+Install all skills to your OpenClaw workspace:
 
 ```bash
-# Via npm script
 npm run install-skills
-
-# Or manually (non-destructive — won't overwrite existing skills)
-cp -rn skills/. ~/.openclaw/workspace/skills/
 ```
 
-## SKILL.md Format
+This copies all skills from `skills/` to `~/.openclaw/workspace/skills/`.
 
-Each skill lives in `skills/<name>/SKILL.md`:
+Manual installation:
+```bash
+cp -rn skills/* ~/.openclaw/workspace/skills/
+```
+
+## Skill Format
+
+Each skill lives in `skills/<name>/SKILL.md` with this structure:
 
 ```yaml
 ---
-name: <agent-name>
-description: <trigger phrase>
+name: agent-slug
+description: [role verb] for [use cases]. Use PROACTIVELY for [specific triggers]. NOT for [anti-patterns].
 metadata:
-  {"openclaw": {"model": "<model>", "tools": "<comma-separated tools>"}}
+  {"openclaw": {"model": "sonnet", "tools": "Read, Write, Edit, Glob, Grep, Bash"}}
 ---
 
-You are a [role] specializing in [domain].
-
-## Focus Areas
-...
-
-## Approach
-...
-
-## Output
-...
+[Same content as corresponding agent in agents/<name>.md]
 ```
 
-### Frontmatter fields
+### Frontmatter Fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | Kebab-case identifier (matches `agents/<name>.md`) |
-| `description` | string | Trigger phrase — how OpenClaw decides when to invoke this skill |
-| `metadata.openclaw.model` | string | `sonnet`, `opus`, or `haiku` |
-| `metadata.openclaw.tools` | string | Comma-separated tool names |
+- **name**: Kebab-case identifier matching the agent name
+- **description**: Exact same as agent description — precise trigger phrase
+- **metadata.openclaw.model**: `sonnet` (default), `opus` (complex reasoning), or `haiku` (fast/cheap)
+- **metadata.openclaw.tools**: Comma-separated list of available tools
 
-### Standard tools
+### Differences from Claude Code Agents
 
-```
-Read, Write, Edit, MultiEdit, Glob, Grep, Bash
-```
+| Feature | Claude Code Agent | OpenClaw Skill |
+|---------|-------------------|----------------|
+| Location | `agents/<name>.md` | `skills/<name>/SKILL.md` |
+| Frontmatter | YAML with separate fields | YAML with nested metadata object |
+| Tools field | `tools: Read, Write, Edit` | `metadata.openclaw.tools: "Read, Write, Edit"` |
+| Model field | `model: sonnet` | `metadata.openclaw.model: "sonnet"` |
+| Body content | System prompt | Identical system prompt |
 
-Add `Task` for the orchestrator skill (spawns sub-agents).
+## How Skills are Generated
 
-## Mapping to Agents
+Skills are generated from agents using a conversion script that:
 
-Every `agents/<name>.md` has a matching `skills/<name>/SKILL.md`. They share the same:
-- `name` and `description`
-- `model` and `tools`
-- Body content (system prompt)
+1. Reads each agent in `agents/`
+2. Extracts frontmatter (name, description, model, tools)
+3. Reformats metadata for OpenClaw
+4. Preserves the entire agent body
+5. Writes to `skills/<name>/SKILL.md`
 
-To regenerate all skills from the agents directory:
+## Agent-Skill Sync
+
+When modifying an agent, always regenerate the corresponding skill:
 
 ```bash
-python3 scripts/sync_skills.py
+# After editing agents/<name>.md
+npm run sync-skills  # or your sync script
 ```
 
-## Directory Structure
+Or manually ensure `skills/<name>/SKILL.md` has:
+- Same `description` as the agent
+- Same `model` value (in `metadata.openclaw.model`)
+- Same `tools` list (in `metadata.openclaw.tools`)
+- Identical body content
 
-```
-skills/
-├── README.md              # this file
-├── ai-engineer/
-│   └── SKILL.md
-├── backend/
-│   └── SKILL.md
-├── cloud-architect/
-│   └── SKILL.md
-... (61 skills total)
-```
+## Available Skills
+
+All 61 skills are available:
+
+- **Core orchestration**: orchestrator, frontend, backend, github, qa, deployment
+- **Critical specialists** (opus): security-auditor, performance-engineer, ai-engineer, incident-responder, cloud-architect, pr-reviewer, api-designer, context-manager
+- **Language specialists**: python-specialist, typescript-specialist, golang-pro, rust-pro, java-pro, csharp-pro, sql-pro, javascript-pro, c-pro, cpp-pro, elixir-pro, php-pro
+- **Infrastructure**: devops-troubleshooter, database-admin, terraform-specialist, network-engineer, database-optimizer
+- **Quality & testing**: test-specialist, test-writer, code-reviewer, test-automator, debugger, error-detective
+- **Mobile & games**: mobile-developer, ios-developer, unity-developer
+- **Data & analytics**: data-scientist, quant-analyst, ml-engineer, mlops-engineer, data-engineer
+- **Business**: business-analyst, content-marketer, customer-support, legal-advisor, risk-manager
+- **Architecture**: graphql-architect, docs-architect, search-specialist, ui-ux-designer, authentication-specialist
+- **Specialized**: api-documenter, tutorial-engineer, payment-integration, legacy-modernizer, prompt-engineer
+
+See [README.md](../README.md) for the full agent table with descriptions.
+
+## Contributing
+
+When adding a new agent:
+
+1. Create the agent in `agents/<name>.md`
+2. Generate the skill in `skills/<name>/SKILL.md`
+3. Ensure metadata format matches OpenClaw spec
+4. Test the skill in OpenClaw workspace
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for full guidelines.
