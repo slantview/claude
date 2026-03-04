@@ -1,23 +1,67 @@
 # Dependencies
 node_modules/
+.pnp
+.pnp.js
 
 # Build output
 dist/
 build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+
+# TypeScript
+*.js.map
+*.d.ts
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Compiled JS (except config files)
+*.js
+!*.config.js
+!*.config.mjs
+!commitlint.config.js
+!jest.config.js
+!babel.config.js
+!tailwind.config.js
+!postcss.config.js
+!next.config.js
 
 # Environment files
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!.env.template
 
-# IDE/Editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Cache directories
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Package manager
+.npm/
+.yarn/
+.pnpm-store/
+.yarn-integrity
+yarn.lock.bak
 
 # OS generated files
 .DS_Store
@@ -25,47 +69,32 @@ build/
 ._*
 .Spotlight-V100
 .Trashes
-ehthumbs.db
 Thumbs.db
+ehthumbs.db
+desktop.ini
 
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.vim
+*~
+.fleet/
 
-# Runtime data
-pids
+# Runtime
+pids/
 *.pid
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-
-# Temporary folders
+# Temp
 tmp/
 temp/
 .tmp/
 
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# Yarn Integrity file
-.yarn-integrity
-
-# dotenv environment variables file
-.env.test
-
-# parcel-bundler cache (https://parceljs.org/)
-.cache
-.parcel-cache
-
-# Stores VSCode versions used for testing VSCode extensions
-.vscode-test
+# Misc
+.vercel/
+.netlify/
+.serverless/
+storybook-static/
