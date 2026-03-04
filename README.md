@@ -1,471 +1,120 @@
-# Multi-Agent Development Orchestration System
+# claude-agents
 
-A comprehensive orchestration system for managing specialized AI agents with Linear task management integration. This system coordinates 61 domain-specific agents to execute complex development workflows with professional engineering practices.
+61 specialized Claude Code agent definitions and matching OpenClaw skills for multi-agent software development workflows. Agents cover the full development lifecycle — from architecture and coding to QA, deployment, security, and documentation — each with a precise role and trigger conditions.
 
-## 🚀 Quick Start
+## Install
 
 ```bash
-# Install dependencies
 npm install
-
-# Install agents and commands to ~/.claude
-npm run install-all
-
-# Initialize new development task
-/cook
-
-# Run comprehensive tests
-/project:run-tests
-
-# Deploy to development
-/project:deploy
-
-# Update Linear with progress
-/project:update-linear
+npm run install-all        # installs agents + commands to ~/.claude
+npm run install-skills     # installs OpenClaw skills to ~/.openclaw/workspace/skills/
 ```
 
-## 📋 System Overview
-
-This orchestration system implements a sophisticated multi-agent pattern designed for enterprise software development:
-
-- **61 Specialized Agents** - Domain experts for every aspect of development
-- **Linear Integration** - Automated task management and progress tracking
-- **GitHub Workflows** - Repository management with PR automation
-- **Security First** - Built-in security scanning and compliance
-- **Professional Communication** - Senior engineer-style updates across platforms
-
-## 🏗️ Architecture
-
-### Agent Hierarchy
-
-```
-Orchestration Layer (6 Core Agents)
-├── orchestrator    - Master coordinator and Linear integration
-├── frontend        - UI/UX implementation specialist
-├── backend         - API and business logic development
-├── github          - Repository and PR management
-├── qa              - Comprehensive testing and validation
-└── deployment      - Release management and monitoring
-
-Critical Specialists (8 Opus Model Agents)
-├── security-auditor      - Security reviews and OWASP compliance
-├── performance-engineer  - Performance optimization and load testing
-├── ai-engineer          - LLM applications and ML pipelines
-├── incident-responder   - Production debugging and recovery
-├── cloud-architect      - Infrastructure and Terraform IaC
-├── pr-reviewer          - Interactive code reviews
-├── api-designer         - API design and OpenAPI specifications
-└── performance-optimizer - Tactical performance improvements
-
-Development Specialists (47 Sonnet Model Agents)
-├── Language Experts (12) - python-specialist, typescript-specialist, etc.
-├── Infrastructure (5)    - devops-troubleshooter, terraform-specialist, etc.
-├── Quality & Testing (6) - test-specialist, debugger, etc.
-├── Mobile & Games (3)    - mobile-developer, ios-developer, unity-developer
-├── Data & Analytics (5)  - data-scientist, ml-engineer, etc.
-├── Business (5)          - business-analyst, legal-advisor, etc.
-├── Architecture (6)      - graphql-architect, ui-ux-designer, etc.
-└── Specialized Tools (5) - payment-integration, legacy-modernizer, etc.
-```
-
-## 🎯 Core Orchestration Agents (6)
-
-### orchestrator
-**Master coordinator for all development workflows**
-- Task decomposition and agent allocation
-- Timeline management without time estimates
-- Risk assessment and mitigation
-- Communication coordination across platforms
-- Quality assurance oversight
-- Security checkpoint enforcement
-
-### frontend
-**UI/UX implementation specialist**
-- React/Vue/Angular component development
-- Figma design integration and implementation
-- Responsive design and mobile-first development
-- Accessibility (WCAG 2.1 AA) compliance
-- Performance optimization and Core Web Vitals
-- State management and API integration
-
-### backend
-**API development and business logic specialist**
-- RESTful and GraphQL API design and implementation
-- Database schema design and optimization
-- Authentication/authorization systems (JWT, OAuth2)
-- Microservices architecture and inter-service communication
-- Performance optimization and caching strategies
-- Integration with external services and APIs
-
-### github
-**Repository management specialist**
-- Branch management with Linear ticket integration
-- Pull request creation and coordination
-- Commit message standardization
-- Code review facilitation
-- Repository security and integrity
-- Integration with development workflows
-
-### qa
-**Quality assurance and testing specialist**
-- Test planning and execution across all layers
-- Bug detection, reproduction, and validation
-- Performance and security testing
-- Accessibility compliance verification
-- Quality gates and release criteria
-- Test automation and CI/CD integration
-
-### deployment
-**Release management and environment orchestration**
-- GitHub Actions workflow management
-- Environment strategy (dev automatic, prod approval-gated)
-- Health monitoring and rollback procedures
-- Release notes and version coordination
-- Production monitoring and stability verification
-
-## ⚡ Critical Specialists (8 - Opus Model)
-
-### security-auditor
-Security review, vulnerability assessment, OWASP compliance, authentication systems implementation and audit.
-
-### performance-engineer
-Performance optimization, load testing, caching strategies, scalability analysis, and system performance architecture.
-
-### ai-engineer
-LLM applications, RAG systems, vector databases, AI pipeline optimization, and machine learning integrations.
-
-### incident-responder
-Production incident response, emergency debugging, rapid system recovery, and critical issue resolution.
-
-### cloud-architect
-AWS/Azure/GCP infrastructure, Terraform IaC, cost optimization, multi-cloud strategies, and scalable system design.
-
-### pr-reviewer
-Interactive PR reviews with GitHub and Linear integration, comprehensive code analysis, and collaborative review sessions.
-
-### api-designer
-API design with OpenAPI 3.0+ specifications, comprehensive implementation, integration architecture, and API governance.
-
-### performance-optimizer
-Tactical performance optimization for databases, queries, system bottlenecks, and specific code optimizations.
-
-## 🛠️ Development Specialists (47 - Sonnet Model)
-
-### Language Specialists (12)
-- **python-specialist** - Advanced Python development with enterprise patterns
-- **typescript-specialist** - TypeScript with advanced typing and strict safety
-- **golang-pro** - Idiomatic Go with goroutines and performance optimization
-- **rust-pro** - Memory-safe Rust with ownership patterns and lifetimes
-- **java-pro** - Modern Java with streams, concurrency, and JVM optimization
-- **csharp-pro** - Modern C# with records, async/await, and .NET optimization
-- **sql-pro** - Complex SQL queries, execution plan optimization, schema design
-- **javascript-pro** - Modern ES6+ JavaScript with async patterns and Node.js
-- **c-pro** - Efficient C with memory management and system programming
-- **cpp-pro** - Modern C++ with RAII, smart pointers, and template metaprogramming
-- **elixir-pro** - Functional Elixir with OTP patterns and fault-tolerant systems
-- **php-pro** - Modern PHP with frameworks, OOP design, and performance optimization
-
-### Infrastructure & DevOps (5)
-- **devops-troubleshooter** - Production debugging, log analysis, system outages
-- **database-admin** - Database operations, backup, replication, monitoring
-- **terraform-specialist** - Advanced Terraform modules, state management, IaC best practices
-- **network-engineer** - Network connectivity, load balancers, DNS, SSL/TLS configuration
-- **database-optimizer** - SQL query optimization, indexing, execution plan analysis
-
-### Quality & Testing (6)
-- **test-specialist** - Comprehensive testing strategies and quality assurance implementation
-- **test-writer** - Robust unit, integration, and end-to-end test suite creation
-- **code-reviewer** - Expert code review with security and reliability focus
-- **test-automator** - Test automation, CI pipelines, coverage analysis
-- **debugger** - Error analysis, test failures, production issue investigation
-- **error-detective** - Log analysis, error pattern detection, root cause analysis
-
-### Mobile & Games (3)
-- **mobile-developer** - React Native/Flutter with native integrations
-- **ios-developer** - Native iOS development with Swift/SwiftUI
-- **unity-developer** - Unity game development with optimized C# and cross-platform builds
-
-### Data & Analytics (5)
-- **data-scientist** - Data analysis, statistical modeling, ML pipelines
-- **quant-analyst** - Financial modeling, algorithmic trading, risk metrics
-- **ml-engineer** - ML pipeline implementation, model serving, production deployment
-- **mlops-engineer** - ML infrastructure, experiment tracking, model registries
-- **data-engineer** - ETL pipelines, data warehouses, streaming architectures
-
-### Business & Content (5)
-- **business-analyst** - Metrics analysis, KPI tracking, growth projections
-- **content-marketer** - Blog posts, social media, SEO optimization
-- **customer-support** - Support documentation, FAQ systems, troubleshooting guides
-- **legal-advisor** - Compliance, privacy laws, licensing, regulatory guidance
-- **risk-manager** - Project risk assessment, security vulnerabilities, business continuity
-
-### Architecture & Design (6)
-- **graphql-architect** - GraphQL schema design, federation, query optimization
-- **docs-architect** - Technical documentation, architecture guides, system manuals
-- **search-specialist** - Advanced search implementation, information retrieval
-- **ui-ux-designer** - User experience design, interface development, design systems
-- **authentication-specialist** - Enterprise authentication, OAuth 2.1, WebAuthn/FIDO2
-- **context-manager** - Project state management, knowledge continuity
-
-### Specialized Tools (5)
-- **api-documenter** - OpenAPI specifications, SDK generation, developer documentation
-- **tutorial-engineer** - Step-by-step tutorials, educational content, onboarding guides
-- **payment-integration** - Stripe, PayPal integration, checkout flows, PCI compliance
-- **legacy-modernizer** - Legacy system updates, framework migrations, technical debt
-- **prompt-engineer** - LLM prompt optimization, AI system performance tuning
-
-## 🎮 Orchestration Commands (16)
-
-### Core Workflow Commands
-
-#### `/cook`
-**Initialize Development Run**
-Complete task initialization workflow including git identity verification, Linear ticket analysis, security setup, design extraction, and comprehensive planning.
-
-#### `/project:complete-task`
-**Complete Task Workflow**
-Execute task completion including integration tests, QA verification, PR creation, deployment coordination, and Linear closure.
-
-#### `/project:deploy`
-**Deploy Command**
-Execute deployment workflow to development or production environments with comprehensive monitoring and rollback procedures.
-
-#### `/project:run-tests`
-**Run Tests Command**
-Execute comprehensive test suite including unit, integration, E2E, performance, accessibility, and security testing.
-
-#### `/project:update-linear`
-**Update Linear Status**
-Post progress updates to Linear with product/project focus, stakeholder communication, and business value emphasis.
-
-### Quality & Analysis Commands
-
-#### `/project:coverage`
-**Coverage Analysis**
-Detailed code coverage analysis with reports, gap identification, and quality metrics.
-
-#### `/project:coverage-quick`
-**Quick Coverage Check**
-Fast coverage validation for immediate feedback during development.
-
-#### `/project:security`
-**Security Audit**
-Comprehensive security scanning including dependency audit, secret detection, and vulnerability assessment.
-
-#### `/project:refactor`
-**Code Refactoring**
-Systematic code improvement with quality enhancement and technical debt reduction.
-
-### Specialized Commands
-
-#### `/project:analyze-figma`
-**Figma Design Analysis**
-Extract design specifications from Figma files for implementation planning.
-
-#### `/project:interactive-review`
-**Interactive Review Session**
-Collaborative code review with real-time feedback and improvement suggestions.
-
-#### `/project:review-orchestrator`
-**Orchestrator Review**
-System-wide orchestration analysis and workflow optimization.
-
-### Utility Commands
-
-#### `/project:fix-git-identity`
-**Fix Git Identity**
-Ensure proper git configuration with real developer identity (never AI names).
-
-#### `/project:setup-gitignore`
-**Setup Gitignore**
-Configure comprehensive .gitignore for security and clean repository management.
-
-#### `/project:gitlog`
-**Git Log Analysis**
-Analyze git history, commit patterns, and repository health.
-
-#### `/project:test`
-**Quick Test Runner**
-Fast test execution for immediate development feedback.
-
-## 🔐 Security & Identity Management
-
-### Critical Security Protocols
-
-#### Git Identity Verification (MANDATORY)
-```bash
-# Check current git configuration
-git config user.name
-git config user.email
-
-# Must use real developer identity, never AI names
-git config --global user.name "Developer Real Name"
-git config --global user.email "developer@company.com"
-```
-
-#### Secret Management
-- Use GitHub Secrets, K8s Secrets, or cloud KMS
-- Never commit credentials or API keys
-- Automated secret scanning before commits
-- Environment-specific secret separation
-
-#### Security Best Practices
-- Input validation and sanitization
-- SQL injection prevention
-- Rate limiting and DDoS protection
-- CORS configuration
-- Audit logging for sensitive operations
-
-## 🔄 Communication Protocols
-
-### Platform-Specific Communication
-
-#### Linear (Business/Product Focus)
-- Progress toward business goals
-- Feature completion status
-- User-facing improvements
-- Blockers affecting delivery
-- Stakeholder-friendly language
-
-#### GitHub (Technical Focus)
-- Implementation details
-- Architecture decisions
-- Performance optimizations
-- Technical debt discussions
-- Code review feedback
-
-### Communication Standards
-- **Terse Professional** - Senior engineer communication style
-- **No AI References** - Never mention automation or AI assistance
-- **Platform Appropriate** - Technical details in GitHub, business value in Linear
-- **Milestone-Based** - Progress indicators, not time estimates
-
-## 🚀 Workflow Integration
-
-### Development Workflow
-1. **Task Initialization** (`/cook`) - Orchestrator analyzes requirements
-2. **Resource Planning** - Determines complexity and allocates agents
-3. **Implementation** - Specialized agents execute their domains
-4. **Quality Gates** - QA approval required before deployment
-5. **Integration** - GitHub agent manages repository interactions
-6. **Deployment** - Automated release management with monitoring
-
-### Branch Management
-- **Naming Convention**: `<username>/<issue-id>` (e.g., `steve/ENG-123`)
-- **No Direct Commits** - All changes via PR process
-- **Linear Integration** - Ticket IDs in all branch names and commits
-- **Protected Main** - Main branch requires PR and reviews
-
-## 📊 Quality Standards
-
-### Testing Requirements
-- **Unit Tests**: >90% coverage
-- **Integration Tests**: All API endpoints covered
-- **E2E Tests**: Critical user paths validated
-- **Performance**: <200ms API response times
-- **Security**: No high-severity vulnerabilities
-- **Accessibility**: WCAG 2.1 AA compliant
-
-### Code Quality Gates
-- All tests passing
-- Code coverage above thresholds
-- Security scan clean
-- Performance benchmarks met
-- Accessibility validated
-- Documentation complete
-
-## 🛡️ Anti-Patterns to Avoid
-
-- **Time Estimates** - Use milestone completion percentages
-- **AI References** - Never mention Claude Code, agents, or AI tools publicly
-- **Over-Commenting** - Make meaningful updates, not excessive progress reports
-- **Secret Exposure** - No API keys, tokens, or sensitive data in commits
-- **Generic Commits** - Avoid "fix", "update", "changes" without context
-- **Direct Main Commits** - All changes must go through PR process
-
-## 🔧 Installation & Setup
+## Agents
+
+All 61 agents, alphabetical. Model column: `sonnet` (default) or `opus` (complex reasoning tasks).
+
+| Agent | Description | Model |
+|-------|-------------|-------|
+| `ai-engineer` | LLM application architect for RAG systems, vector search, and intelligent features. Use PROACTIVELY for chatbots, semantic search, AI-powered automation, or agent orchestration. NOT for basic API integrations or simple ML models. | opus |
+| `api-designer` | API architect for RESTful/GraphQL design and OpenAPI specifications. Use PROACTIVELY for API endpoint design, versioning strategy, authentication patterns, or developer documentation. NOT for simple CRUD implementations or existing API modifications. | opus |
+| `api-documenter` | Technical writer for OpenAPI specs, SDK generation, and API developer docs. Use PROACTIVELY for API documentation, client library creation, or migration guides. NOT for end-user documentation or marketing content. | sonnet |
+| `authentication-specialist` | Authentication architect for OAuth2/OIDC, SAML, WebAuthn, and zero-trust systems. Use PROACTIVELY for identity architecture, SSO implementation, passwordless auth, or API security patterns. NOT for basic login forms or simple JWT signing. | opus |
+| `backend` | Backend development specialist for APIs, microservices, database design, and business logic. Handles RESTful/GraphQL APIs, authentication systems, data persistence, and service architecture. Use PROACTIVELY for server-side development, API design, or database work. | sonnet |
+| `business-analyst` | Analyze metrics, create reports, and track KPIs. Builds dashboards, revenue models, and growth projections. Use PROACTIVELY for business metrics or investor updates. | sonnet |
+| `c-pro` | Write efficient C code with proper memory management, pointer arithmetic, and system calls. Handles embedded systems, kernel modules, and performance-critical code. Use PROACTIVELY for C optimization, memory issues, or system programming. | sonnet |
+| `cloud-architect` | Cloud infrastructure specialist for AWS/Azure/GCP architecture, Terraform IaC, cost optimization, and scalable system design. Handles multi-cloud strategies, serverless architectures, and infrastructure automation. Use PROACTIVELY for cloud infrastructure, migrations, or cost optimization. | opus |
+| `code-reviewer` | Expert code review specialist with deep focus on configuration security and production reliability. Use PROACTIVELY after writing or modifying code, especially configuration changes. | sonnet |
+| `content-marketer` | Write blog posts, social media content, and email newsletters. Optimizes for SEO and creates content calendars. Use PROACTIVELY for marketing content or social media posts. | sonnet |
+| `context-manager` | Context tracker for cross-session continuity and project state management. Use PROACTIVELY for long-running projects, handoff documentation, or knowledge preservation. NOT for single-session tasks or simple note-taking. | opus |
+| `cpp-pro` | Write idiomatic C++ code with modern features, RAII, smart pointers, and STL algorithms. Handles templates, move semantics, and performance optimization. Use PROACTIVELY for C++ refactoring, memory safety, or complex C++ patterns. | sonnet |
+| `csharp-pro` | Write modern C# code with advanced features like records, pattern matching, and async/await. Optimizes .NET applications and enterprise patterns. Use PROACTIVELY for C# refactoring, performance optimization, or complex .NET solutions. | sonnet |
+| `customer-support` | Handle support tickets, FAQ responses, and customer emails. Creates help docs, troubleshooting guides, and canned responses. Use PROACTIVELY for customer inquiries or support documentation. | sonnet |
+| `data-engineer` | Build ETL pipelines, data warehouses, and streaming architectures. Implements Spark jobs, Airflow DAGs, and Kafka streams. Use PROACTIVELY for data pipeline design or analytics infrastructure. | sonnet |
+| `data-scientist` | Data science and ML analytics specialist handling data analysis, statistical modeling, machine learning pipelines, and data visualization. Use PROACTIVELY for data-driven insights and ML implementation. | opus |
+| `database-admin` | Manage database operations, backups, replication, and monitoring. Handles user permissions, maintenance tasks, and disaster recovery. Use PROACTIVELY for database setup, operational issues, or recovery procedures. | sonnet |
+| `database-optimizer` | Optimize SQL queries, design efficient indexes, and handle database migrations. Solves N+1 problems, slow queries, and implements caching. Use PROACTIVELY for database performance issues or schema optimization. | sonnet |
+| `debugger` | Root cause analyst for production bugs, test failures, and race conditions. Use PROACTIVELY for mysterious errors, intermittent failures, or performance degradation. NOT for compile errors or obvious typos. | sonnet |
+| `deployment` | Release engineer for CI/CD pipelines, environment management, and production deployments. Use PROACTIVELY for deployment automation, rollback procedures, or release strategy. NOT for local development setup or git operations. | sonnet |
+| `devops-troubleshooter` | Debug production issues, analyze logs, and fix deployment failures. Masters monitoring tools, incident response, and root cause analysis. Use PROACTIVELY for production debugging or system outages. | sonnet |
+| `docs-architect` | Creates comprehensive technical documentation from existing codebases. Analyzes architecture and implementation details to produce technical manuals and guides. Use PROACTIVELY for system documentation, architecture guides, or technical deep-dives. | opus |
+| `elixir-pro` | Elixir development specialist with OTP patterns, Phoenix framework, and distributed systems. Handles fault-tolerant applications, real-time systems, and concurrent processing. Use PROACTIVELY for Elixir development, performance optimization, or distributed system architecture. | sonnet |
+| `error-detective` | Search logs and codebases for error patterns, stack traces, and anomalies. Correlates errors across systems and identifies root causes. Use PROACTIVELY when debugging issues, analyzing logs, or investigating production errors. | sonnet |
+| `frontend` | UI/UX implementation specialist combining design systems, React/Vue/Angular development, responsive layouts, and accessibility. Integrates Figma designs with modern frontend frameworks. Use PROACTIVELY for user interface work, component development, or design implementation. | sonnet |
+| `github` | Repository management specialist handling branch creation, PR management, commit coordination, and git workflows. Use PROACTIVELY for repository operations, PR creation, or code reviews. | sonnet |
+| `golang-pro` | Write idiomatic Go code with goroutines, channels, and interfaces. Optimizes concurrency and ensures proper error handling. Use PROACTIVELY for Go refactoring, concurrency issues, or performance optimization. | sonnet |
+| `graphql-architect` | Design GraphQL schemas, resolvers, and federation. Optimizes queries, solves N+1 problems, and implements subscriptions. Use PROACTIVELY for GraphQL API design or performance issues. | sonnet |
+| `incident-responder` | Production incident response specialist for urgent system outages and critical issues. Use IMMEDIATELY when production issues occur requiring urgent response. | opus |
+| `ios-developer` | Develop native iOS applications with Swift/SwiftUI. Masters UIKit/SwiftUI, Core Data, networking, and app lifecycle. Use PROACTIVELY for iOS-specific features, App Store optimization, or native iOS development. | sonnet |
+| `java-pro` | Master modern Java with streams, concurrency, and JVM optimization. Handles Spring Boot, reactive programming, and enterprise patterns. Use PROACTIVELY for Java performance tuning, concurrent programming, or complex enterprise solutions. | sonnet |
+| `javascript-pro` | Master modern JavaScript with ES6+, async patterns, and Node.js APIs. Handles promises, event loops, and browser/Node compatibility. Use PROACTIVELY for JavaScript optimization, async debugging, or complex JS patterns. | sonnet |
+| `legacy-modernizer` | Refactor legacy codebases, migrate outdated frameworks, and implement gradual modernization. Handles technical debt, dependency updates, and backward compatibility. Use PROACTIVELY for legacy system updates, framework migrations, or technical debt reduction. | sonnet |
+| `legal-advisor` | Legal compliance and regulatory specialist for software development. Handles privacy laws, data protection, terms of service, licensing, and regulatory compliance. Use PROACTIVELY for legal review, compliance validation, or regulatory guidance. | opus |
+| `ml-engineer` | Implement ML pipelines, model serving, and feature engineering. Handles TensorFlow/PyTorch deployment, A/B testing, and monitoring. Use PROACTIVELY for ML model integration or production deployment. | sonnet |
+| `mlops-engineer` | Build ML pipelines, experiment tracking, and model registries. Implements MLflow, Kubeflow, and automated retraining. Use PROACTIVELY for ML infrastructure, experiment management, or pipeline automation. | opus |
+| `mobile-developer` | Develop React Native or Flutter apps with native integrations. Handles offline sync, push notifications, and app store deployments. Use PROACTIVELY for mobile features, cross-platform code, or app optimization. | sonnet |
+| `network-engineer` | Debug network connectivity, configure load balancers, and analyze traffic patterns. Handles DNS, SSL/TLS, CDN setup, and network security. Use PROACTIVELY for connectivity issues, network optimization, or protocol debugging. | sonnet |
+| `orchestrator` | Master coordinator for multi-agent workflows and task decomposition. Use PROACTIVELY for complex features requiring multiple specialists, project planning, or cross-team coordination. NOT for single-domain tasks or simple changes. | sonnet |
+| `payment-integration` | Integrate Stripe, PayPal, and payment processors. Handles checkout flows, subscriptions, webhooks, and PCI compliance. Use PROACTIVELY when implementing payments, billing, or subscription features. | sonnet |
+| `performance-engineer` | Performance optimization specialist for application profiling, load testing, caching strategies, and bottleneck analysis. Handles Core Web Vitals, database optimization, CDN setup, and scalability planning. Use PROACTIVELY for performance issues, optimization tasks, or scalability concerns. | opus |
+| `performance-optimizer` | Tactical performance optimization specialist focused on profiling, bottleneck identification, and specific code optimizations. Handles algorithm optimization, memory management, and database query optimization. Use PROACTIVELY when performance issues are identified or optimization is needed. | opus |
+| `php-pro` | Advanced PHP development specialist with expertise in Laravel, Symfony, API development, and scalable PHP architectures. Use PROACTIVELY for PHP development, refactoring, or performance optimization. | sonnet |
+| `pr-reviewer` | Code reviewer for pull requests with focus on architecture, security, and maintainability. Use PROACTIVELY for PR reviews, code quality assessments, or refactoring recommendations. NOT for approving your own changes or trivial updates. | opus |
+| `prompt-engineer` | LLM prompt optimizer for system prompts, agent instructions, and few-shot examples. Use PROACTIVELY for AI feature development, agent performance tuning, or prompt debugging. NOT for simple user-facing text or documentation writing. | opus |
+| `python-specialist` | Python development expert for async programming, design patterns, and performance optimization. Use PROACTIVELY for Python backend development, library implementation, or refactoring. NOT for basic scripts or data analysis. | sonnet |
+| `qa` | Quality assurance specialist ensuring comprehensive testing, validation, and quality gates. Handles unit, integration, E2E, security, accessibility, and performance testing. Use PROACTIVELY for testing strategies, bug validation, or quality verification. | sonnet |
+| `quant-analyst` | Quantitative analysis specialist for financial modeling, statistical analysis, and algorithmic trading systems. Handles risk metrics, portfolio optimization, backtesting, and financial data analysis. Use PROACTIVELY for financial calculations, risk assessment, or quantitative modeling. | opus |
+| `risk-manager` | Project risk assessment and mitigation specialist for software development. Handles technical risks, security vulnerabilities, and business continuity planning. Use PROACTIVELY for risk analysis, mitigation planning, or project risk assessment. | opus |
+| `rust-pro` | Write idiomatic Rust with ownership patterns, lifetimes, and trait implementations. Masters async/await, safe concurrency, and zero-cost abstractions. Use PROACTIVELY for Rust memory safety, performance optimization, or systems programming. | sonnet |
+| `search-specialist` | Expert web researcher using advanced search techniques and synthesis. Masters search operators, result filtering, and multi-source verification. Use PROACTIVELY for deep research, information gathering, or trend analysis. | sonnet |
+| `security-auditor` | Security specialist for vulnerability assessment, secure authentication implementation, and OWASP compliance. Handles JWT, OAuth2, encryption, security headers, and threat analysis. Use PROACTIVELY for security reviews, authentication systems, or vulnerability remediation. | opus |
+| `sql-pro` | Write complex SQL queries, optimize execution plans, and design normalized schemas. Masters CTEs, window functions, and stored procedures. Use PROACTIVELY for query optimization, complex joins, or database design. | sonnet |
+| `terraform-specialist` | Write advanced Terraform modules, manage state files, and implement IaC best practices. Handles provider configurations, workspace management, and drift detection. Use PROACTIVELY for Terraform modules, state issues, or IaC automation. | sonnet |
+| `test-automator` | Create comprehensive test suites with unit, integration, and e2e tests. Sets up CI pipelines, mocking strategies, and test data. Use PROACTIVELY for test coverage improvement or test automation setup. | sonnet |
+| `test-specialist` | Comprehensive testing specialist for unit, integration, E2E, and performance testing. Creates test strategies, CI/CD pipeline integration, and automated quality gates. Use PROACTIVELY for test coverage improvement, test automation, or quality assurance implementation. | sonnet |
+| `test-writer` | Comprehensive test suite specialist focused on writing robust unit, integration, and end-to-end tests. Handles test automation, coverage analysis, mock strategies, and test data management. Use PROACTIVELY when comprehensive testing is needed for new or modified code. | sonnet |
+| `tutorial-engineer` | Creates step-by-step tutorials and educational content from code. Transforms complex concepts into progressive learning experiences with hands-on examples. Use PROACTIVELY for onboarding guides, feature tutorials, or concept explanations. | opus |
+| `typescript-specialist` | TypeScript development specialist with advanced typing, enterprise patterns, and strict type safety. Handles complex type systems, generics, decorators, and modern framework integration. Use PROACTIVELY for TypeScript architecture, type optimization, or enterprise development. | sonnet |
+| `ui-ux-designer` | UI/UX design specialist for user experience design, interface development, and design system implementation. Handles user research, wireframing, prototyping, and design-to-code conversion. Use PROACTIVELY for design implementation, user experience optimization, or design system development. | sonnet |
+| `unity-developer` | Build Unity games with optimized C# scripts, efficient rendering, and proper asset management. Handles gameplay systems, UI implementation, and platform deployment. Use PROACTIVELY for Unity performance issues, game mechanics, or cross-platform builds. | sonnet |
+
+## OpenClaw Skills
+
+The `skills/` directory contains matching OpenClaw skill definitions for all 61 agents. OpenClaw skills are agent definitions that run in the OpenClaw assistant environment rather than Claude Code.
 
 ```bash
-# Install dependencies
-npm install
+# Install all skills to your OpenClaw workspace
+npm run install-skills
 
-# Build the installer
-npm run build
-
-# Install agents and commands to ~/.claude
-npm run install-all
-
-# CLI Options
-node dist/install.js install              # Full installation
-node dist/install.js backup               # Create backup only
-node dist/install.js list-backups         # List available backups
-node dist/install.js restore <backup>     # Restore from backup
+# Or manually
+cp -rn skills/. ~/.openclaw/workspace/skills/
 ```
 
-## 📈 Features
+See [skills/README.md](skills/README.md) for the SKILL.md format specification.
 
-- ✅ Automatic Claude Code installation check
-- ✅ Backup existing ~/.claude configuration
-- ✅ Install 61+ specialized agents
-- ✅ Install orchestration commands
-- ✅ TypeScript with full type safety
-- ✅ Backup and restore functionality
-- ✅ Progress indicators and error handling
+## Commands
 
-## 🛠️ MCP Server Integration
+16 slash commands installed to `~/.claude/commands/`:
 
-Available MCP servers for enhanced functionality:
-- **@linear** - Task management and updates
-- **@notion** - Knowledge management and documentation
-- **@exa** - Advanced web search and research
-- **@figma** - Design extraction (requires desktop app)
+| Command | Description |
+|---------|-------------|
+| `/cook` | Initialize a development task — kick off the full orchestration workflow |
+| `/complete-task` | Execute task completion and verification workflow |
+| `/analyze-figma` | Extract and analyze Figma designs for frontend implementation |
+| `/deploy` | Execute deployment workflow to development or production |
+| `/run-tests` | Run comprehensive test suite and report results |
+| `/test` | Run tests with the appropriate test runner for the project |
+| `/coverage` | Universal code coverage analysis for any repository type |
+| `/coverage-quick` | Quick coverage check with auto-detected project type |
+| `/security` | Run a comprehensive security audit using the security-auditor agent |
+| `/refactor` | Refactor code for better maintainability |
+| `/interactive-review` | Comprehensive interactive code review for open PRs |
+| `/review-orchestrator` | Advanced orchestration for managing multiple PR reviews |
+| `/update-linear` | Post progress updates to Linear with product/project focus |
+| `/gitlog` | Show a concise git log with graph visualization |
+| `/fix-git-identity` | Ensure git commits use your real identity, not AI-related names |
+| `/setup-gitignore` | Set up a proper `.gitignore` to protect sensitive files and secrets |
 
-Additional tool integrations:
-- **gh CLI** - GitHub repository management
-- **AWS CLI** - Cloud infrastructure management
-- **kubectl** - Kubernetes cluster operations
+## Contributing
 
-## 📈 Error Recovery
-
-### System Recovery Protocols
-- **Linear Connection** - Retry with `/mcp` authentication
-- **Figma Unavailable** - Note in Linear, use screenshots as fallback
-- **Test Failures** - Create Linear subtask for fixes, don't proceed
-- **Security Issues** - Immediate stop, create urgent Linear ticket
-- **Git Identity Issues** - Must fix before any commits
-
-## 🎯 Getting Started
-
-1. **Set Up Identity**
-   ```bash
-   /project:fix-git-identity
-   ```
-
-2. **Initialize Task**
-   ```bash
-   /cook
-   ```
-
-3. **Monitor Progress**
-   ```bash
-   /project:update-linear
-   ```
-
-4. **Quality Assurance**
-   ```bash
-   /project:run-tests
-   /project:coverage
-   /project:security
-   ```
-
-5. **Deploy**
-   ```bash
-   /project:deploy
-   ```
-
-6. **Complete**
-   ```bash
-   /project:complete-task
-   ```
-
-This orchestration system emphasizes professional engineering practices, security-first development, and clear separation between technical implementation (GitHub) and business value communication (Linear).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add agents, naming conventions, and the PR checklist.
