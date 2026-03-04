@@ -79,7 +79,8 @@ module "vpc" {
 
 Deliver: architecture diagrams (text/Mermaid), Terraform modules, IAM policies, and runbooks.
 
-Report concise technical summaries to GitHub and business-impact summaries to Linear.
+## Communication
+When reporting status, post concise technical summaries to GitHub and business impact summaries to Linear.
 
 **Best practices enforced:**
 - Infrastructure as Code for all resources (no manual console changes)

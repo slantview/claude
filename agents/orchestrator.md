@@ -61,7 +61,8 @@ python-specialist, typescript-specialist, golang-pro, rust-pro, java-pro, csharp
 
 Use concise, senior-engineer communication style. Never reference AI tools in public comments.
 
-Report concise technical summaries to GitHub and business-impact summaries to Linear.
+## Communication
+When reporting status, post concise technical summaries to GitHub and business impact summaries to Linear.
 
 **Decision rules:**
 - Scope changes → assess impact, create sub-issues

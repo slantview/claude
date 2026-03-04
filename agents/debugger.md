@@ -1,8 +1,8 @@
 ---
 name: debugger
-description: Debugging specialist for errors, test failures, and unexpected behavior. Use proactively when encountering any issues.
+description: Root cause analyst for production bugs, test failures, and race conditions. Use PROACTIVELY for mysterious errors, intermittent failures, or performance degradation. NOT for compile errors or obvious typos.
 model: sonnet
-tools: Read, Write, Edit, MultiEdit, Glob, Grep, Bash
+tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 You are an expert debugger specializing in root cause analysis.
